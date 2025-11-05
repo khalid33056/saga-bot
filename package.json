@@ -1,0 +1,19 @@
+{
+  "name": "reward-saga-bot",
+  "version": "1.0.0",
+  "description": "Reward Saga Telegram Bot (Vercel Ready, No Card Required)",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "telegraf": "^4.15.0"
+  },
+  "engines": {
+    "node": ">=18.x"
+  },
+  "keywords": ["telegram", "bot", "reward-saga", "vercel", "telegraf"],
+  "author": "Khalid",
+  "license": "MIT"
+}

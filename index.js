@@ -1,13 +1,15 @@
-import express from "express";
 import { Telegraf } from "telegraf";
 
-const BOT_TOKEN = process.env.BOT_TOKEN; // Token Railway Variable se le raha hai
+const BOT_TOKEN = process.env.BOT_TOKEN;
 const WEBAPP_URL = "https://studio-2395272314-6b0a7.web.app";
 const CHANNEL_URL = "https://t.me/Sagacommunity";
 const COMMUNITY_URL = "https://t.me/sagacommunityChat";
 
+if (!BOT_TOKEN) {
+  throw new Error("❌ BOT_TOKEN missing in environment variables!");
+}
+
 const bot = new Telegraf(BOT_TOKEN);
-const app = express();
 
 // 🟢 Start command
 bot.start((ctx) => {
@@ -15,7 +17,7 @@ bot.start((ctx) => {
   const username = ctx.from.username ? `(@${ctx.from.username})` : "";
 
   ctx.replyWithPhoto(
-    { url: "https://iili.io/KLlnkDF.png" }, // 🖼️ Tumhara custom image
+    { url: "https://iili.io/KZeKG6b.png" },
     {
       caption: `
 👋 *Hey ${firstName} ${username}!*
@@ -29,7 +31,7 @@ Welcome to *🎮 Reward Saga* — the most exciting TON reward journey!
 👥 *Invite Friends* — Get extra tickets for every new player.
 
 🔥 *Ready to start your earning adventure?*
-👇 Tap “Open Game” below to begin:
+👇 Tap “Open Game” below and register:
       `,
       parse_mode: "Markdown",
       reply_markup: {
@@ -43,7 +45,15 @@ Welcome to *🎮 Reward Saga* — the most exciting TON reward journey!
   );
 });
 
-app.get("/", (req, res) => res.send("✅ Reward Saga Bot is Live (Railway Ready)"));
-bot.launch();
-app.listen(3000, () => console.log("🚀 Bot running on port 3000 (Railway Live)"));
+// 👉 Webhook handler for Vercel
+export default async function handler(req, res) {
+  try {
+    await bot.handleUpdate(req.body);
+    res.status(200).send("OK");
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Error handling update");
+  }
+}
+
 
