@@ -1,5 +1,6 @@
 import { Telegraf } from "telegraf";
 
+
 const BOT_TOKEN = process.env.BOT_TOKEN;
 const WEBAPP_URL = "https://studio-2395272314-6b0a7.web.app";
 const CHANNEL_URL = "https://t.me/Sagacommunity";
